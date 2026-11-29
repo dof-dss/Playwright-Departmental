@@ -166,7 +166,7 @@ export class TopicsTreeHelper
     }
 
     // verify a Topic is not available in the Site Topics tree on a content form
-    async verifyTopicNotVisibleInSiteTopicsTree(topicTitle: string)
+    async verifyTopicNotVisibleInSiteTopicsTree(topicTitle: string, parentTopic?: string)
     {
         const siteTopicsTreeButton = this.page.getByTestId('site-topics-tree-open-button');
 
@@ -176,6 +176,18 @@ export class TopicsTreeHelper
 
         const siteTopicsDialog = this.page.getByRole('dialog', { name: 'Select Topics' });
         await expect(siteTopicsDialog).toBeVisible();
+        if (parentTopic !== undefined)
+        {
+            const parentItem = siteTopicsDialog.getByText(parentTopic, { exact: true })
+                .locator('xpath=ancestor-or-self::a[contains(concat(" ", normalize-space(@class), " "), " jstree-anchor ")]/parent::li');
+            await this.testSteps.LogInfo(`Expanding parent Site topic "${parentTopic}"`);
+            await expect(parentItem).toHaveClass(/jstree-(closed|open|leaf)/);
+            if ((await parentItem.getAttribute('class'))?.includes('jstree-closed'))
+            {
+                await parentItem.locator(':scope > i.jstree-ocl').click();
+            }
+            await expect(parentItem).toHaveClass(/jstree-(open|leaf)/);
+        }
         await expect(siteTopicsDialog.getByRole('treeitem', { name: topicTitle, exact: true })).toHaveCount(0);
         await siteTopicsDialog.getByRole('button', { name: 'Close', exact: true }).click();
     }

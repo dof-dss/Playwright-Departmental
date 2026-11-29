@@ -321,10 +321,10 @@ test.describe('Empty Subtopic Tests', { tag: ['@subtopics', '@regression', '@top
                 Archive: true
             });
 
-            // open a content form and verify the archived Topic is absent from the Site Topics tree
+            // open a content form and verify the archived Subtopic is absent from the Site Topics tree
             testSetUpData.contentTypeforTest.contentType = testSetUpData.validContentTypeList.application;
             await applicationHelper.navigateTocreateApplication();
-            await topicsTreeHelper.verifyTopicNotVisibleInSiteTopicsTree(testData.Topic.title);
+            await topicsTreeHelper.verifyTopicNotVisibleInSiteTopicsTree(testData.Subtopic.title, testData.Topic.title);
         });
 
     test('Empty-Subtopic-TC09 - Topics - Ensure a Subtopic cannot have more than one parent Topic', { tag: '@topics_alert' },
