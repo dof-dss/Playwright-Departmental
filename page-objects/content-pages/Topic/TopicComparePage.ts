@@ -18,16 +18,18 @@ export class TopicComparePage
     async verifyCompareTopic()
     {
         await this.testSteps.LogInfo('Verifying the Topic title revision diff');
-        await expect(this.page.locator('main h1 del')).toHaveText('New');
-        await expect(this.page.locator('main h1 ins')).toHaveText('Edited');
+        const topicTitle = this.page.getByRole('heading', { level: 2 }).filter({ hasText: 'Automated Test -' });
+        await expect(topicTitle.locator('del')).toHaveText('New');
+        await expect(topicTitle.locator('ins')).toHaveText('Edited');
 
         await this.testSteps.LogInfo('Verifying the Topic summary revision diff');
-        const topicSummary = this.page.locator('//main//h1/following-sibling::div[1]');
-        await expect(topicSummary.locator('del').filter({ hasText: /^a$/ })).toHaveText('a');
-        await expect(topicSummary.locator('ins').filter({ hasText: /^an edited$/ })).toHaveText('an edited');
+        const topicSummary = this.page.locator('main p').filter({ hasText: 'Topic summary' });
+        await expect(topicSummary.locator('del')).toHaveText('a');
+        await expect(topicSummary.locator('ins')).toHaveText('an edited');
 
         await this.testSteps.LogInfo('Verifying the Topic body revision diff');
-        await expect(topicSummary.locator('p ins')).toHaveText('edited');
+        const topicBody = this.page.locator('main p').filter({ hasText: 'Topic additional information' });
+        await expect(topicBody.locator('ins')).toHaveText('edited');
     }
 
     async verifyTopicChildContentNotShownOnComparePage()
