@@ -746,6 +746,7 @@ export class SubtopicHelper
             topics: options.topics ?? this.topicsHelper.getTopics(),
             subtopicSummary: subtopicData.summaryEdited,
             subtopicLongDescription: subtopicData.longDescriptionEdited,
+            bannerImageEdit: true,
         }, !options.preserveSiteTopics);
 
         // setting test set up data to new title

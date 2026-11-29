@@ -35,9 +35,12 @@ export class TopicNodePage
         );
     }
 
-    // verify the topic's own title/summary/long description render on its node page
+    // verify the topic's banner, title, summary and long description render on its node page
     async verifyTopic()
     {
+        await this.testSteps.LogInfo(`Verifying banner image "${this.testData.Media.bannerImageAltText}" is visible`);
+        await expect(this.page.locator('.field--name-field-banner-image').getByRole('img', { name: this.testData.Media.bannerImageAltText, exact: true })).toBeVisible();
+
         await this.testSteps.LogInfo(`Verifying title "${this.testData.Topic.title}" is visible`);
         await expect(this.page.getByRole('heading', { level: 1, exact: true })).toHaveText(this.testData.Topic.title);
 
@@ -49,9 +52,12 @@ export class TopicNodePage
 
     }
 
-    // verify the edited topic's own title/summary/long description render on its node page
+    // verify the edited topic's banner, title, summary and long description render on its node page
     async verifyEditedTopic()
     {
+        await this.testSteps.LogInfo(`Verifying banner image "${this.testData.Media.bannerImageAltTextEdited}" is visible`);
+        await expect(this.page.locator('.field--name-field-banner-image').getByRole('img', { name: this.testData.Media.bannerImageAltTextEdited, exact: true })).toBeVisible();
+
         await this.testSteps.LogInfo(`Verifying title "${this.testData.Topic.titleEdited}" is visible`);
         await expect(this.page.getByRole('heading', { level: 1, exact: true })).toHaveText(this.testData.Topic.titleEdited);
 

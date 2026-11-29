@@ -32,9 +32,12 @@ export class SubtopicNodePage
     }
 
     // Accept alternate data so this can verify child subtopics too.
-    // verify the subtopic's own title/summary/long description render on its node page
+    // verify the subtopic's banner, title, summary and long description render on its node page
     async verifySubtopic(subtopicData: typeof TestData.Subtopic = this.testData.Subtopic)
     {
+        await this.testSteps.LogInfo(`Verifying banner image "${this.testData.Media.bannerImageAltText}" is visible`);
+        await expect(this.page.locator('.field--name-field-banner-image').getByRole('img', { name: this.testData.Media.bannerImageAltText, exact: true })).toBeVisible();
+
         await this.testSteps.LogInfo(`Verifying title "${subtopicData.title}" is visible`);
         await expect(this.page.getByRole('heading', { level: 1, exact: true })).toHaveText(subtopicData.title);
 
@@ -49,6 +52,9 @@ export class SubtopicNodePage
     // Accept alternate data so this can verify edited child subtopics too.
     async verifyEditedSubtopic(subtopicData: typeof TestData.Subtopic = this.testData.Subtopic)
     {
+        await this.testSteps.LogInfo(`Verifying banner image "${this.testData.Media.bannerImageAltTextEdited}" is visible`);
+        await expect(this.page.locator('.field--name-field-banner-image').getByRole('img', { name: this.testData.Media.bannerImageAltTextEdited, exact: true })).toBeVisible();
+
         await this.testSteps.LogInfo(`Verifying title "${subtopicData.titleEdited}" is visible`);
         await expect(this.page.getByRole('heading', { level: 1, exact: true })).toHaveText(subtopicData.titleEdited);
 
