@@ -1743,6 +1743,15 @@ test.describe('Full Topic Tests', { tag: ['@topics', '@regression', '@topic_supe
             });
     }
 
-
+    test('Full-Topic-TC19 - Banners - Create and edit Topic with banner image overlay', { tag: ['@banner', '@edit'] },
+        async ({ topicHelper }) =>
+        {
+            await topicHelper.createTopic({
+                preview: false,
+                mandatoryFieldCheck: false,
+                bannerImageOverlay: true,
+            });
+            await topicHelper.editTopic({ preview: false, bannerImageOverlayEdit: true });
+        });
 
 });

@@ -17,6 +17,7 @@ export interface TopicEditSaveData
     bannerImage?: boolean;
     bannerImageEdit?: boolean;
     bannerImageOverlay?: boolean;
+    bannerImageOverlayEdit?: boolean;
     bannerImageThin?: boolean;
 }
 
@@ -125,6 +126,7 @@ export class TopicEditPage
             bannerImage: data.bannerImage,
             bannerImageEdit: data.bannerImageEdit,
             bannerImageOverlay: data.bannerImageOverlay,
+            bannerImageOverlayEdit: data.bannerImageOverlayEdit,
             bannerImageThin: data.bannerImageThin,
         });
         await this.createPages.enterRevisionLogMessage(data.revisionLogMessage);
