@@ -237,13 +237,16 @@ export const TestData = {
     bannerImageTitleEdited: 'Banner Image Edited Title',
     bannerImageCaptionEdited: 'This is Edited Banner Image Caption',
 
-    BannerOverlayImageFileName: 'BannerOverlayImage.jpg',
-    BannerOverlayImageFileNameEdited: 'BannerOverlayImageEdited.jpg',
+    BannerOverlayImageFileName: 'BannerOverlayImage.png',
+    BannerOverlayImageFileNameEdited: 'BannerOverlayImageEdited.png',
     bannerOverlayName: 'Automated Test - Automated Banner Overlay Testing New',
     bannerOverlayNameEdited: 'Automated Test - Automated Banner Overlay Testing Edited',
     bannerOverlayImageAltText: 'Banner Overlay Image alt text',
     bannerOverlayImageTitle: 'Banner Overlay Image Title',
     bannerOverlayImageCaption: 'This is Banner Overlay Image Caption',
+    bannerOverlayImageAltTextEdited: 'Banner Overlay Image edited alt text',
+    bannerOverlayImageTitleEdited: 'Banner Overlay Image Edited Title',
+    bannerOverlayImageCaptionEdited: 'This is Edited Banner Overlay Image Caption',
 
     BannerImageThinFileName: 'BannerThinImage.jpg',
     BannerImageThinFileNameEdited: 'BannerThinImageEdited.jpg',

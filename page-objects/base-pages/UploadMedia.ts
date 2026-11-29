@@ -302,6 +302,15 @@ export class UploadMedia
         await removeBannerImageButton.click();
     }
 
+    async removeBannerImageOverlay()
+    {
+        const removeButton = this.page.locator('//input[contains(@id,"edit-field-banner-image-overlay-selection-0-remove-button")]');
+        await this.testSteps.LogInfo('Removing the existing Banner image overlay');
+        await expect(removeButton).toBeVisible();
+        await expect(removeButton).toBeEnabled();
+        await removeButton.click();
+    }
+
 
     // Media Model 
 
@@ -517,7 +526,7 @@ export class UploadMedia
     async enterMediaSearchTitleField(mediaSearchName: string)
     {
         await this.testSteps.LogInfo(`Entering media title "${mediaSearchName}" in search field`);
-        await this.mediaSearchNameField.pressSequentially(mediaSearchName);
+        await this.mediaSearchNameField.fill(mediaSearchName);
     }
 
     // click Apply Filter

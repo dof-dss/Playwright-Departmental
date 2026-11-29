@@ -37,11 +37,13 @@ export interface SaveOptions
     preview: boolean;
     mandatoryFieldCheck: boolean;
     hideListing?: boolean;
+    bannerImageOverlay?: boolean;
 };
 
 export interface EditSaveOptions
 {
     preview: boolean;
+    bannerImageOverlayEdit?: boolean;
 };
 
 export interface DeleteOptions
@@ -152,6 +154,7 @@ export class TopicHelper
             topicSummary: this.testData.Topic.summary,
             topicLongDescription: this.testData.Topic.longDescription,
             hideListing: options.hideListing,
+            bannerImageOverlay: options.bannerImageOverlay,
         });
 
         // Selecting the save as type
@@ -162,14 +165,14 @@ export class TopicHelper
         {
             await this.createPage.clickPreviewButton();
             await this.previewPage.performURLCheck();
-            await this.topicNodePage.verifyTopic();
+            await this.topicNodePage.verifyTopic({ bannerImageOverlay: options.bannerImageOverlay });
             await this.previewPage.clickBackToContentEdittingButton();
             await this.topicCreatePage.returnFromPreviewTopicPageURLCheck();
         }
         // Save
         await this.createPage.clickSaveButton();
         await this.topicNodePage.topicNodeURLCheck();
-        await this.topicNodePage.verifyTopic();
+        await this.topicNodePage.verifyTopic({ bannerImageOverlay: options.bannerImageOverlay });
     }
 
     // edit Topic method
@@ -190,6 +193,7 @@ export class TopicHelper
             topicSummary: this.testData.Topic.summaryEdited,
             topicLongDescription: this.testData.Topic.longDescriptionEdited,
             bannerImageEdit: true,
+            bannerImageOverlayEdit: options.bannerImageOverlayEdit,
         });
 
         // setting test set up data to new title
@@ -203,7 +207,7 @@ export class TopicHelper
         {
             await this.createPage.clickPreviewButton();
             await this.previewPage.performURLCheck();
-            await this.topicNodePage.verifyEditedTopic();
+            await this.topicNodePage.verifyEditedTopic({ bannerImageOverlayEdit: options.bannerImageOverlayEdit });
             await this.previewPage.clickBackToContentEdittingButton();
             await this.topicEditPage.returnFromPreviewTopicPageURLCheck();
         }
@@ -211,7 +215,7 @@ export class TopicHelper
         // Save and verify
         await this.createPage.clickSaveButton();
         await this.topicNodePage.topicNodeURLCheck();
-        await this.topicNodePage.verifyEditedTopic();
+        await this.topicNodePage.verifyEditedTopic({ bannerImageOverlayEdit: options.bannerImageOverlayEdit });
     }
 
     async editTopicUsingDragAndDrop()

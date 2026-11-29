@@ -1685,6 +1685,18 @@ test.describe('Full Subtopic Tests', { tag: ['@subtopics', '@regression', '@topi
             });
     }
 
+    test('Full-Subtopic-TC19 - Banners - Create and edit Subtopic with banner image overlay', { tag: ['@banner', '@edit'] },
+        async ({ subtopicHelper }) =>
+        {
+            await subtopicHelper.createSubtopic({
+                preview: false,
+                mandatoryFieldCheck: false,
+                customTopicNeeded: true,
+                bannerImageOverlay: true,
+            });
+            await subtopicHelper.editSubtopic({ preview: false, preserveSiteTopics: true, bannerImageOverlayEdit: true });
+        });
+
 });
 
 

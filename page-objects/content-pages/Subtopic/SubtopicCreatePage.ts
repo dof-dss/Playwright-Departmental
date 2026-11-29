@@ -104,7 +104,7 @@ export class SubtopicCreatePage
         await this.enterSubtopicTitle(data.subtopicTitle);
         await this.uploadMediaHelper.uploadBannerImagesWorkflow({
             bannerImage: true,
-            bannerImageOverlay: false,
+            bannerImageOverlay: data.bannerImageOverlay,
             bannerImageThin: false,
         });
         await this.createPages.enterRevisionLogMessage(data.revisionLogMessage);

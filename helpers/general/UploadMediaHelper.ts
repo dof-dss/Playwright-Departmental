@@ -27,6 +27,7 @@ export interface BannerUploadState
     bannerImage?: boolean;
     bannerImageEdit?: boolean;
     bannerImageOverlay?: boolean;
+    bannerImageOverlayEdit?: boolean;
     bannerImageThin?: boolean;
 };
 
@@ -169,6 +170,22 @@ export class UploadMediaHelper
                 this.testdata.Media.bannerOverlayImageTitle,
                 this.testdata.Media.bannerOverlayImageCaption,
                 this.testdata.Media.bannerOverlayName
+            );
+            await this.uploadMedia.clickMediaSave();
+            await this.uploadMedia.clickInsertSelectedButton();
+            await this.uploadMedia.verifyBannerImageOverlayUploaded();
+        }
+
+        if (bannerOptions.bannerImageOverlayEdit)
+        {
+            await this.uploadMedia.removeBannerImageOverlay();
+            await this.uploadMedia.clickAddMediaBannerImageOverlayButton();
+            await this.uploadMedia.uploadImageProcess(this.testdata.Media.BannerOverlayImageFileNameEdited);
+            await this.uploadMedia.enterImageValues(
+                this.testdata.Media.bannerOverlayImageAltTextEdited,
+                this.testdata.Media.bannerOverlayImageTitleEdited,
+                this.testdata.Media.bannerOverlayImageCaptionEdited,
+                this.testdata.Media.bannerOverlayNameEdited
             );
             await this.uploadMedia.clickMediaSave();
             await this.uploadMedia.clickInsertSelectedButton();

@@ -38,6 +38,7 @@ export interface SaveOptions
     customTopicNeeded: boolean;
     topics?: (string | null)[];
     hideListing?: boolean;
+    bannerImageOverlay?: boolean;
     subtopicParent?: string;
     subtopicData?: typeof TestData.Subtopic;
 };
@@ -45,6 +46,7 @@ export interface SaveOptions
 export interface EditSaveOptions
 {
     preview: boolean;
+    bannerImageOverlayEdit?: boolean;
     topics?: (string | null)[];
     preserveSiteTopics?: boolean;
     subtopicData?: typeof TestData.Subtopic;
@@ -199,6 +201,7 @@ export class SubtopicHelper
             subtopicSummary: subtopicData.summary,
             subtopicLongDescription: subtopicData.longDescription,
             hideListing: options.hideListing,
+            bannerImageOverlay: options.bannerImageOverlay,
         });
 
         // Selecting the save as type
@@ -209,7 +212,7 @@ export class SubtopicHelper
         {
             await this.createPage.clickPreviewButton();
             await this.previewPage.performURLCheck();
-            await this.subtopicNodePage.verifySubtopic(subtopicData);
+            await this.subtopicNodePage.verifySubtopic(subtopicData, { bannerImageOverlay: options.bannerImageOverlay });
 
             await this.previewPage.clickBackToContentEdittingButton();
             await this.subtopicCreatePage.returnFromPreviewSubtopicPageURLCheck();
@@ -218,7 +221,7 @@ export class SubtopicHelper
         // Save
         await this.createPage.clickSaveButton();
         await this.subtopicNodePage.subtopicNodeURLCheck();
-        await this.subtopicNodePage.verifySubtopic(subtopicData);
+        await this.subtopicNodePage.verifySubtopic(subtopicData, { bannerImageOverlay: options.bannerImageOverlay });
     }
 
     async createSubtopicChildContentTopicTree(
@@ -746,6 +749,8 @@ export class SubtopicHelper
             topics: options.topics ?? this.topicsHelper.getTopics(),
             subtopicSummary: subtopicData.summaryEdited,
             subtopicLongDescription: subtopicData.longDescriptionEdited,
+            bannerImageEdit: true,
+            bannerImageOverlayEdit: options.bannerImageOverlayEdit,
         }, !options.preserveSiteTopics);
 
         // setting test set up data to new title
@@ -759,7 +764,7 @@ export class SubtopicHelper
         {
             await this.createPage.clickPreviewButton();
             await this.previewPage.performURLCheck();
-            await this.subtopicNodePage.verifyEditedSubtopic(subtopicData);
+            await this.subtopicNodePage.verifyEditedSubtopic(subtopicData, { bannerImageOverlayEdit: options.bannerImageOverlayEdit });
 
             await this.previewPage.clickBackToContentEdittingButton();
             await this.subtopicEditPage.returnFromPreviewSubtopicPageURLCheck();
@@ -768,7 +773,7 @@ export class SubtopicHelper
         // Save
         await this.createPage.clickSaveButton();
         await this.subtopicNodePage.subtopicNodeURLCheck();
-        await this.subtopicNodePage.verifyEditedSubtopic(subtopicData);
+        await this.subtopicNodePage.verifyEditedSubtopic(subtopicData, { bannerImageOverlayEdit: options.bannerImageOverlayEdit });
     }
 
     async verifyOnParentTopic(options: { parentTopicUrl: string; title: string; shouldBeVisible: boolean; })
