@@ -233,7 +233,7 @@ export class HeritageSiteEditPage
     await this.addressCountyField.click();
     await this.addressCountyFieldFilter.fill(county);
     await this.addressCountyFieldSelector.filter({ hasText: county }).click();
-    //await this.page.getByRole('option', { name: county }).click();
+    await this.page.waitForTimeout(1000);
   }
 
 

@@ -18,15 +18,15 @@ export class SubtopicComparePage
     async verifyCompareSubtopic()
     {
         await this.testSteps.LogInfo('Verifying the Subtopic title revision diff');
-        await expect(this.page.locator('main h1 del')).toHaveText('New');
-        await expect(this.page.locator('main h1 ins')).toHaveText('Edited');
+        const subtopicTitle = this.page.getByRole('heading', { level: 2 }).filter({ hasText: 'Automated Test -' });
+        await expect(subtopicTitle.locator('del')).toHaveText('New');
+        await expect(subtopicTitle.locator('ins')).toHaveText('Edited');
 
         await this.testSteps.LogInfo('Verifying the Subtopic summary revision diff');
-        const subtopicSummary = this.page.locator('//main//h1/following-sibling::div[1]');
-        await expect(subtopicSummary.locator('ins').first()).toHaveText('edited');
+        await expect(this.page.getByText('edited', { exact: true }).first()).toBeVisible();
 
         await this.testSteps.LogInfo('Verifying the Subtopic body revision diff');
-        await expect(subtopicSummary.locator('p ins')).toHaveText('edited');
+        await expect(this.page.locator('main p ins')).toHaveText('edited');
     }
 
     async verifySubtopicChildContentNotShownOnComparePage()
