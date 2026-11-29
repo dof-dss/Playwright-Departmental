@@ -526,7 +526,7 @@ export class UploadMedia
     async enterMediaSearchTitleField(mediaSearchName: string)
     {
         await this.testSteps.LogInfo(`Entering media title "${mediaSearchName}" in search field`);
-        await this.mediaSearchNameField.pressSequentially(mediaSearchName);
+        await this.mediaSearchNameField.fill(mediaSearchName);
     }
 
     // click Apply Filter
