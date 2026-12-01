@@ -449,10 +449,10 @@ export class CKEditor
 
         await this.page.waitForTimeout(1000);
         await this.testSteps.LogInfo('Verifying "Bullet Points" Format option is enabled');
-        await expect(this.page.getByRole('button', { name: 'Bulleted List' })).toBeEnabled();
+        await expect(this.page.getByRole('button', { name: 'Bulleted List' }).first()).toBeEnabled();
 
         await this.testSteps.LogInfo('Clicking "Bullet points" Format option');
-        await this.page.getByRole('button', { name: 'Bulleted List' }).click();
+        await this.page.getByRole('button', { name: 'Bulleted List' }).first().click();
 
         await this.testSteps.LogInfo('Entering "First This is a Bullet point test" Format option');
         await this.enterBodyField.pressSequentially('First This is a Bullet point test');
@@ -519,6 +519,9 @@ export class CKEditor
         await this.testSteps.LogInfo('Clicking "Numbered List" Format options to display options');
         await this.page.getByRole('button', { name: 'Numbered List' }).nth(1).click();
 
+        await this.testSteps.LogInfo('Clicking "List properties"');
+        await this.page.getByRole('button', { name: 'List properties' }).click();
+
         await this.testSteps.LogInfo('Clicking "Start at" option');
         await this.page.getByRole('spinbutton', { name: 'Start at' }).click();
 
@@ -559,6 +562,9 @@ export class CKEditor
 
         await this.testSteps.LogInfo('Clicking "Numbered List" Format options to display options');
         await this.page.getByRole('button', { name: 'Numbered List' }).nth(1).click();
+
+        await this.testSteps.LogInfo('Clicking "List properties"');
+        await this.page.getByRole('button', { name: 'List properties' }).click();
 
         await this.testSteps.LogInfo('Clicking "Start at" option');
         await this.page.getByRole('spinbutton', { name: 'Start at' }).click();
