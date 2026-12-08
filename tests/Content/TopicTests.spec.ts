@@ -4,7 +4,7 @@ import { TopicVisibilityHelper } from '@helpers/general/TopicVisibilityHelper';
 import { RevisionHelper } from '@helpers/general/RevisionHelper';
 import { AnonymousHelper } from '@helpers/general/AnonymousHelper';
 
-test.describe('Empty Topic Tests', { tag: ['@topics', '@regression', '@topic_supervisor'] }, () =>
+test.describe('Empty Topic Tests', { tag: ['@topics', '@dev', '@topic_supervisor'] }, () =>
 {
     // Pass the fixture for Topic Supervisor into the beforeEach hook
     test.beforeEach(async ({ loginHelper, testSetUpData, testData }, testInfo) =>
@@ -345,7 +345,7 @@ test.describe('Empty Topic Tests', { tag: ['@topics', '@regression', '@topic_sup
         });
 });
 
-test.describe('Full Topic Tests', { tag: ['@topics', '@regression', '@topic_supervisor'] }, () =>
+test.describe('Full Topic Tests', { tag: ['@topics', '@dev', '@topic_supervisor'] }, () =>
 {
     // Pass the fixture for Topic Supervisor into the beforeEach hook
     test.beforeEach(async ({ loginHelper, testSetUpData, testData }, testInfo) =>
