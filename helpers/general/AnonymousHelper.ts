@@ -76,6 +76,15 @@ export class AnonymousHelper
 
     async searchAsAnon({ edited }: ContentEdited)
     {
+        const contentType = this.testSetUpData.contentTypeforTest.contentType;
+        const moderationState = this.testSetUpData.moderationStateForTest.moderationState;
+        const { topic, subtopic } = this.testSetUpData.validContentTypeList;
+        if ((contentType === topic || contentType === subtopic)
+            && !Object.values(this.testSetUpData.validModerationStates).includes(moderationState))
+        {
+            throw new Error(`Unknown moderation state "${moderationState}" for ${contentType} "${this.testSetUpData.contentTitleforTest.contentTitle}"`);
+        }
+
         await this.basePage.logOut();
         await this.homePage.homePageURLCheck();
         await this.homePage.enterContentTitleInSearch(this.testSetUpData.contentTitleforTest.contentTitle);

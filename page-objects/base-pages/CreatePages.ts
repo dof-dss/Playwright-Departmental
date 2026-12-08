@@ -45,6 +45,23 @@ export class CreatePages
         await this.page.locator('#edit-moderation-state-0-state').selectOption(saveOption);
     }
 
+    setModerationStateForCreatedContent()
+    {
+        const { validSaveAsOptionList, validModerationStates, saveAsOptionForTest, moderationStateForTest } = this.testSetUpData;
+        const statesBySaveOption = new Map([
+            [validSaveAsOptionList.draft, validModerationStates.draft],
+            [validSaveAsOptionList.needsreview, validModerationStates.needsreview],
+            [validSaveAsOptionList.published, validModerationStates.published],
+            [validSaveAsOptionList.archived, validModerationStates.archived],
+        ]);
+        const state = statesBySaveOption.get(saveAsOptionForTest.saveAsOption);
+        if (!state)
+        {
+            throw new Error(`Unknown save option "${saveAsOptionForTest.saveAsOption}" for created content`);
+        }
+        moderationStateForTest.moderationState = state;
+    }
+
     // Click preview button
     async clickPreviewButton()
     {
