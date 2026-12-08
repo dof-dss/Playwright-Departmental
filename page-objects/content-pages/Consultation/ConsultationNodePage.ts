@@ -184,8 +184,8 @@ export class ConsultationNodePage
         await expect(this.page.locator('//p/strong[contains(text(), "Consultation closed")]')).toBeVisible();
 
         // verify consultation opens date time
-        await this.testSteps.LogInfo('Verifying "Consultation opened 31 December 2025, 10.00 am and closed 31 December 2025, 5.00 pm" text is present');
-        await expect(this.page.locator('//p[text()[normalize-space(.)="Consultation opened 31 December 2025, 10.00 am and closed 31 December 2025, 5.00 pm"]]')).toBeVisible();
+        await this.testSteps.LogInfo('Verifying "Consultation opened 30 November 2025, 10.00 am and closed 30 November 2025, 5.00 pm" text is present');
+        await expect(this.page.locator('//p[text()[normalize-space(.)="Consultation opened 30 November 2025, 10.00 am and closed 30 November 2025, 5.00 pm"]]')).toBeVisible();
 
         // verify summary
         await this.testSteps.LogInfo(`Verifying Summary "${this.testData.Consultation.summaryEdited}" is visible`);
