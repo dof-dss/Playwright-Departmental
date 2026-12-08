@@ -222,6 +222,7 @@ export class SubtopicHelper
         await this.createPage.clickSaveButton();
         await this.subtopicNodePage.subtopicNodeURLCheck();
         await this.subtopicNodePage.verifySubtopic(subtopicData, { bannerImageOverlay: options.bannerImageOverlay });
+        this.createPage.setModerationStateForCreatedContent();
     }
 
     async createSubtopicChildContentTopicTree(
@@ -231,6 +232,7 @@ export class SubtopicHelper
     ): Promise<void>
     {
         const previousSaveAsOption = this.testSetUpData.saveAsOptionForTest.saveAsOption;
+        const previousModerationState = this.testSetUpData.moderationStateForTest.moderationState;
         const previousConsultationRespondOnline = this.testData.Consultation.respondeOnline;
         const previousParentSubtopicTitle = this.testData.Subtopic.title;
         const previousSiteTopic = this.testData.SiteTopics.topic1;
@@ -356,6 +358,7 @@ export class SubtopicHelper
             this.testSetUpData.contentTitleforTest.contentTitle = parentSubtopicTitle;
             this.testData.Consultation.respondeOnline = previousConsultationRespondOnline;
             this.testSetUpData.saveAsOptionForTest.saveAsOption = previousSaveAsOption;
+            this.testSetUpData.moderationStateForTest.moderationState = previousModerationState;
             this.testData.Subtopic.title = previousParentSubtopicTitle;
             this.testData.SiteTopics.topic1 = previousSiteTopic;
         }

@@ -50,11 +50,10 @@ export class ConsultationComparePage
         //-------------------- DATE --------------------
         await this.testSteps.LogInfo(`Verifying "${this.testData.Consultation.verifyStartDate} ${this.testData.Consultation.verifyEndDate}" has been removed from the date`);
         await expect(this.page.locator(`//del[contains(normalize-space(.), "${this.testData.Consultation.verifyStartDate}")]`).first()).toBeVisible();
-        await expect(this.page.locator(`//del[normalize-space(.)="${this.testData.Consultation.verifyEndDate.slice(-4)}"]`).first()).toBeVisible();
+        await expect(this.page.locator(`//del[contains(normalize-space(.), "${this.testData.Consultation.verifyEndDate}")]`).first()).toBeVisible();
 
-        await this.testSteps.LogInfo('Verifying "2025-12-31" has been added to the date');
-        await expect(this.page.locator('//ins[normalize-space(.)="31"]')).toBeVisible();
-        await expect(this.page.locator('//ins[contains(normalize-space(.), "2025 31 December 2025")]')).toBeVisible();
+        await this.testSteps.LogInfo('Verifying "30 November 2025 30 November 2025" has been added to the date');
+        await expect(this.page.locator('//ins[normalize-space(.)="30 November 2025 30 November 2025"]')).toBeVisible();
 
         //-------------------- SUMMARY --------------------
         await this.testSteps.LogInfo('Verifying "new" text has been removed from Summary');
@@ -96,8 +95,8 @@ export class ConsultationComparePage
         await this.testSteps.LogInfo(`Verifying "${this.testData.Consultation.verifyStartDate}" has been removed from the date`);
         await expect(this.page.locator(`//div[text()="Published date"]/following-sibling::div//del[text()="${this.testData.Consultation.verifyStartDate}"]`)).toBeVisible();
 
-        await this.testSteps.LogInfo(`Verifying "31 December 2025" has been added to the date`);
-        await expect(this.page.locator(`//div[text()="Published date"]/following-sibling::div//ins[text()="31 December 2025"]`)).toBeVisible();
+        await this.testSteps.LogInfo(`Verifying "30 November 2025" has been added to the date`);
+        await expect(this.page.locator(`//div[text()="Published date"]/following-sibling::div//ins[text()="30 November 2025"]`)).toBeVisible();
 
         //-------------------- GLOBAL TOPICS --------------------
         await this.testSteps.LogInfo('Verifying "Employment"  has been removed from global topics');

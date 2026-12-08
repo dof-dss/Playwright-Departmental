@@ -604,6 +604,7 @@ export class ContentModerationHelper
 
     private async moderateChildrenContent(options: TopicChildModerationStates, parent: 'topic' | 'subtopic')
     {
+        const previousModerationState = this.testSetUpData.moderationStateForTest.moderationState;
         const { application, article, protectedarea, subtopic, consultation, news, publication, ...wantedState } = options;
         const selectedChildren = [
             {
@@ -657,6 +658,7 @@ export class ContentModerationHelper
         {
             this.testSetUpData.contentTypeforTest.contentType = this.testSetUpData.validContentTypeList[parent];
             this.testSetUpData.contentTitleforTest.contentTitle = parent === 'topic' ? this.testdata.Topic.title : this.testdata.Subtopic.title;
+            this.testSetUpData.moderationStateForTest.moderationState = previousModerationState;
         }
     }
 

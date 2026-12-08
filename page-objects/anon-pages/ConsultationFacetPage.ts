@@ -99,8 +99,8 @@ export class ConsultationFacetPage
     // click consultation facet filter publication date span
     async clickFacetFilterPubDateEditedFilter()
     {
-        await this.testSteps.LogInfo('Filtering consultations by date "December 2025"');
+        await this.testSteps.LogInfo('Filtering consultations by date "November 2025"');
         await this.page.locator('//span[contains(text(),"2025")]').click();
-        await this.page.locator('//span[contains(text(),"December")]').click();
+        await this.page.locator('//span[contains(text(),"November")]').click();
     }
 }

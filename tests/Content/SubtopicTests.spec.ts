@@ -2,7 +2,7 @@ import { TestSteps } from '@poms/base-pages/TestSteps';
 import { test } from '@fixtures/MyFixtures';
 import { TopicVisibilityHelper } from '@helpers/general/TopicVisibilityHelper';
 
-test.describe('Empty Subtopic Tests', { tag: ['@subtopics', '@regression', '@topic_supervisor'] }, () =>
+test.describe('Empty Subtopic Tests', { tag: ['@subtopics', '@dev', '@topic_supervisor'] }, () =>
 {
     test.beforeEach(async ({ loginHelper, testSetUpData, testData }, testInfo) =>
     {
@@ -334,7 +334,7 @@ test.describe('Empty Subtopic Tests', { tag: ['@subtopics', '@regression', '@top
         });
 });
 
-test.describe('Full Subtopic Tests', { tag: ['@subtopics', '@regression', '@topicsupervisor'] }, () =>
+test.describe('Full Subtopic Tests', { tag: ['@subtopics', '@dev', '@topicsupervisor'] }, () =>
 {
     test.beforeEach(async ({ loginHelper, testSetUpData, testData }, testInfo) =>
     {

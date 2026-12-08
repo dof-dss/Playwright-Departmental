@@ -173,6 +173,7 @@ export class TopicHelper
         await this.createPage.clickSaveButton();
         await this.topicNodePage.topicNodeURLCheck();
         await this.topicNodePage.verifyTopic({ bannerImageOverlay: options.bannerImageOverlay });
+        this.createPage.setModerationStateForCreatedContent();
     }
 
     // edit Topic method
@@ -369,6 +370,7 @@ export class TopicHelper
     ): Promise<void>
     {
         const previousSaveAsOption = this.testSetUpData.saveAsOptionForTest.saveAsOption;
+        const previousModerationState = this.testSetUpData.moderationStateForTest.moderationState;
         const previousConsultationRespondOnline = this.testData.Consultation.respondeOnline;
         const previousTopicTitle = this.testData.Topic.title;
 
@@ -485,6 +487,7 @@ export class TopicHelper
             this.testSetUpData.contentTitleforTest.contentTitle = this.testData.Topic.title;
             this.testData.Consultation.respondeOnline = previousConsultationRespondOnline;
             this.testSetUpData.saveAsOptionForTest.saveAsOption = previousSaveAsOption;
+            this.testSetUpData.moderationStateForTest.moderationState = previousModerationState;
             // Restore the previous topic title (for TC17 which needs original title after method completes)
             this.testData.Topic.title = previousTopicTitle;
         }
