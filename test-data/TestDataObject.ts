@@ -405,13 +405,9 @@ export const TestData = {
     registrationLinkEdited: 'https://www.nidirect.gov.uk',
     linkText: 'New Virtual NICS Events',
     linkTextEdited: 'Edited NICS Events External',
-    verifyStartDateAndTime: verifyStartDateFormated + ' ' + '12:00 am',
+    verifyStartDateAndTime: verifyStartDateFormated + ', ' + '12:00 am',
     verifyStartDateEditedAndTime: '31 December 2025 10:00 am',
-    verifyEndDateAndTime: verifyEndDate.toLocaleDateString('en-GB', {
-      day: '2-digit',
-      month: 'long',
-      year: 'numeric'
-    }) + ' ' + '11:59 pm',
+    verifyEndDateAndTime: verifyEndDateFormated + ', ' + '11:59 pm',
     verifyEndDateEditedAndTime: '31 December 2025 5:00 pm',
   },
 
