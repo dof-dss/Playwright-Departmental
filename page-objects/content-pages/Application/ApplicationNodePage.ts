@@ -211,7 +211,7 @@ export class ApplicationNodePage
     {
         await this.testSteps.LogInfo(`Verifying unpublished topic warning message is visible for topic "${topicTitle}"`);
         const warningMessage = this.page.locator(
-            '//h2[@class="visually-hidden"][text()="Warning message"]/following-sibling::div[@class="messages__item"]'
+            '//h2[@class="visually-hidden"][text()="Warning message"]/parent::*'
         );
         await expect(warningMessage).toContainText(
             `This content is associated with an unpublished topic (${topicTitle}), so visitors have no way to reach it through that topic on the site.`

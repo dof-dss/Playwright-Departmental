@@ -20,6 +20,8 @@ export interface SaveOptions
     mandatoryFieldCheck: boolean;
     subtopicParent?: string;
     existingAudioName?: string;
+    // when set, verifies the unpublished topic warning for this topic title before any other node page checks
+    unpublishedTopicWarningTitle?: string;
 };
 
 export interface EditSaveOptions
@@ -132,6 +134,10 @@ export class ArticleHelper
         // Save and verify
         await this.createPage.clickSaveButton();
         await this.articleNodePage.articleNodeURLCheck();
+        if (options.unpublishedTopicWarningTitle)
+        {
+            await this.articleNodePage.verifyUnpublishedTopicWarning(options.unpublishedTopicWarningTitle);
+        }
         await this.articleNodePage.verifyArticle({
             topics: this.topicsHelper.getTopics()
         });

@@ -18,6 +18,8 @@ export interface SaveOptions
   preview: boolean;
   mandatoryFieldCheck: boolean;
   subtopicParent?: string;
+  // when set, verifies the unpublished topic warning for this topic title before any other node page checks
+  unpublishedTopicWarningTitle?: string;
 }
 
 export interface EditSaveOptions
@@ -113,6 +115,11 @@ export class ProtectedAreaHelper
 
     await this.createPage.clickSaveButton();
     await this.protectedAreaNodePage.protectedAreaNodeURLCheck();
+    // must run before verifyProtectedArea, which follows a document link and loses the one-off Drupal message
+    if (options.unpublishedTopicWarningTitle)
+    {
+      await this.protectedAreaNodePage.verifyUnpublishedTopicWarning(options.unpublishedTopicWarningTitle);
+    }
     await this.protectedAreaNodePage.verifyProtectedArea({ preview: false });
   }
 

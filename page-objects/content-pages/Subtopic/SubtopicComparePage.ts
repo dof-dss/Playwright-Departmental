@@ -32,8 +32,28 @@ export class SubtopicComparePage
     async verifySubtopicChildContentNotShownOnComparePage()
     {
         await this.testSteps.LogInfo('Verifying that Subtopic child content is not shown on the compare page');
-        const childContentSections = this.page.locator('main').locator('text=/Application|Article|Subtopic|Consultation|News|Publication/');
-        await expect(childContentSections).toHaveCount(0);
+
+        // Subtopic itself is excluded because its own title is shown on the compare page
+        const childContent = [
+            this.testData.Application,
+            this.testData.Article,
+            this.testData.ProtectedArea,
+            this.testData.SubtopicChild,
+            this.testData.Consultation,
+            this.testData.News,
+            this.testData.Publication,
+        ];
+
+        const main = this.page.locator('main');
+        for (const child of childContent)
+        {
+            for (const title of [child.title, child.titleEdited])
+            {
+                await this.testSteps.LogInfo(`Verifying child content "${title}" is not shown on the compare page`);
+                await expect(main.getByText(title, { exact: true })).toHaveCount(0);
+            }
+        }
+
         await this.testSteps.LogInfo('Confirmed that no Subtopic child content is displayed on the revision compare page');
     }
 }

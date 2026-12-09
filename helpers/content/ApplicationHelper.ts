@@ -18,6 +18,8 @@ export interface SaveOptions
     preview: boolean;
     mandatoryFieldCheck: boolean;
     subtopicParent?: string;
+    // when set, verifies the unpublished topic warning for this topic title before any other node page checks
+    unpublishedTopicWarningTitle?: string;
 };
 
 export interface EditSaveOptions
@@ -132,6 +134,11 @@ export class ApplicationHelper
         // Save and verify
         await this.createPage.clickSaveButton();
         await this.applicationNodePage.applicationNodeURLCheck();
+        // must run before verifyApplication, which follows an external link and loses the one-off Drupal message
+        if (options.unpublishedTopicWarningTitle)
+        {
+            await this.applicationNodePage.verifyUnpublishedTopicWarning(options.unpublishedTopicWarningTitle);
+        }
         await this.applicationNodePage.verifyApplication({
             preview: false,
             topics: this.topicsHelper.getTopics()

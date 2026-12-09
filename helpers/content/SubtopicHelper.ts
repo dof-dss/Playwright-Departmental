@@ -41,6 +41,8 @@ export interface SaveOptions
     bannerImageOverlay?: boolean;
     subtopicParent?: string;
     subtopicData?: typeof TestData.Subtopic;
+    // when set, verifies the unpublished topic warning for this topic title before any other node page checks
+    unpublishedTopicWarningTitle?: string;
 };
 
 export interface EditSaveOptions
@@ -221,6 +223,10 @@ export class SubtopicHelper
         // Save
         await this.createPage.clickSaveButton();
         await this.subtopicNodePage.subtopicNodeURLCheck();
+        if (options.unpublishedTopicWarningTitle)
+        {
+            await this.subtopicNodePage.verifyUnpublishedTopicWarning(options.unpublishedTopicWarningTitle);
+        }
         await this.subtopicNodePage.verifySubtopic(subtopicData, { bannerImageOverlay: options.bannerImageOverlay });
         this.createPage.setModerationStateForCreatedContent();
     }
@@ -258,12 +264,8 @@ export class SubtopicHelper
                     preview: false,
                     mandatoryFieldCheck: false,
                     subtopicParent: this.testData.Topic.title,
+                    unpublishedTopicWarningTitle: childContentOptions?.verifyUnpublishedTopicWarning ? parentSubtopicTitle : undefined,
                 });
-                if (childContentOptions?.verifyUnpublishedTopicWarning)
-                {
-                    const applicationNodePage = new ApplicationNodePage(this.page, this.testSetUpData, this.testData);
-                    await applicationNodePage.verifyUnpublishedTopicWarning(parentSubtopicTitle);
-                }
             }
 
             if (options.article)
@@ -274,12 +276,8 @@ export class SubtopicHelper
                     preview: false,
                     mandatoryFieldCheck: false,
                     subtopicParent: this.testData.Topic.title,
+                    unpublishedTopicWarningTitle: childContentOptions?.verifyUnpublishedTopicWarning ? parentSubtopicTitle : undefined,
                 });
-                if (childContentOptions?.verifyUnpublishedTopicWarning)
-                {
-                    const articleNodePage = new ArticleNodePage(this.page, this.testSetUpData, this.testData);
-                    await articleNodePage.verifyUnpublishedTopicWarning(parentSubtopicTitle);
-                }
             }
 
             if (options.protectedarea)
@@ -290,12 +288,8 @@ export class SubtopicHelper
                     preview: false,
                     mandatoryFieldCheck: false,
                     subtopicParent: this.testData.Topic.title,
+                    unpublishedTopicWarningTitle: childContentOptions?.verifyUnpublishedTopicWarning ? parentSubtopicTitle : undefined,
                 });
-                if (childContentOptions?.verifyUnpublishedTopicWarning)
-                {
-                    const protectedAreaNodePage = new ProtectedAreaNodePage(this.page, this.testSetUpData, this.testData);
-                    await protectedAreaNodePage.verifyUnpublishedTopicWarning(parentSubtopicTitle);
-                }
             }
 
             if (options.subtopic)
@@ -309,13 +303,8 @@ export class SubtopicHelper
                     topics: [parentSubtopicTitle],
                     subtopicParent: this.testData.Topic.title,
                     subtopicData: this.testData.SubtopicChild,
+                    unpublishedTopicWarningTitle: childContentOptions?.verifyUnpublishedTopicWarning ? parentSubtopicTitle : undefined,
                 });
-
-                if (childContentOptions?.verifyUnpublishedTopicWarning)
-                {
-                    const subtopicNodePage = new SubtopicNodePage(this.page, this.testSetUpData, this.testData);
-                    await subtopicNodePage.verifyUnpublishedTopicWarning(parentSubtopicTitle);
-                }
             }
 
             if (options.consultation)
