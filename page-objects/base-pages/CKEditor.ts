@@ -519,9 +519,6 @@ export class CKEditor
         await this.testSteps.LogInfo('Clicking "Numbered List" Format options to display options');
         await this.page.getByRole('button', { name: 'Numbered List' }).nth(1).click();
 
-        await this.testSteps.LogInfo('Clicking "List properties"');
-        await this.page.getByRole('button', { name: 'List properties' }).click();
-
         await this.testSteps.LogInfo('Clicking "Start at" option');
         await this.page.getByRole('spinbutton', { name: 'Start at' }).click();
 
@@ -562,9 +559,6 @@ export class CKEditor
 
         await this.testSteps.LogInfo('Clicking "Numbered List" Format options to display options');
         await this.page.getByRole('button', { name: 'Numbered List' }).nth(1).click();
-
-        await this.testSteps.LogInfo('Clicking "List properties"');
-        await this.page.getByRole('button', { name: 'List properties' }).click();
 
         await this.testSteps.LogInfo('Clicking "Start at" option');
         await this.page.getByRole('spinbutton', { name: 'Start at' }).click();
