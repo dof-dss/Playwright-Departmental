@@ -394,12 +394,8 @@ export class TopicHelper
                 await new ApplicationHelper(this.page, this.testSetUpData, this.testData).createApplication({
                     preview: false,
                     mandatoryFieldCheck: false,
+                    unpublishedTopicWarningTitle: childContentOptions?.verifyUnpublishedTopicWarning ? this.testData.Topic.title : undefined,
                 });
-                if (childContentOptions?.verifyUnpublishedTopicWarning)
-                {
-                    const applicationNodePage = new ApplicationNodePage(this.page, this.testSetUpData, this.testData);
-                    await applicationNodePage.verifyUnpublishedTopicWarning();
-                }
             }
 
             if (options.article)
@@ -409,12 +405,8 @@ export class TopicHelper
                 await new ArticleHelper(this.page, this.testSetUpData, this.testData).createArticle({
                     preview: false,
                     mandatoryFieldCheck: false,
+                    unpublishedTopicWarningTitle: childContentOptions?.verifyUnpublishedTopicWarning ? this.testData.Topic.title : undefined,
                 });
-                if (childContentOptions?.verifyUnpublishedTopicWarning)
-                {
-                    const articleNodePage = new ArticleNodePage(this.page, this.testSetUpData, this.testData);
-                    await articleNodePage.verifyUnpublishedTopicWarning();
-                }
             }
 
             if (options.protectedarea)
@@ -424,12 +416,8 @@ export class TopicHelper
                 await new ProtectedAreaHelper(this.page, this.testSetUpData, this.testData).createProtectedArea({
                     preview: false,
                     mandatoryFieldCheck: false,
+                    unpublishedTopicWarningTitle: childContentOptions?.verifyUnpublishedTopicWarning ? this.testData.Topic.title : undefined,
                 });
-                if (childContentOptions?.verifyUnpublishedTopicWarning)
-                {
-                    const protectedAreaNodePage = new ProtectedAreaNodePage(this.page, this.testSetUpData, this.testData);
-                    await protectedAreaNodePage.verifyUnpublishedTopicWarning();
-                }
             }
 
             if (options.subtopic)
@@ -441,12 +429,8 @@ export class TopicHelper
                     mandatoryFieldCheck: false,
                     customTopicNeeded: false,
                     topics: [this.testData.Topic.title],
+                    unpublishedTopicWarningTitle: childContentOptions?.verifyUnpublishedTopicWarning ? this.testData.Topic.title : undefined,
                 });
-                if (childContentOptions?.verifyUnpublishedTopicWarning)
-                {
-                    const subtopicNodePage = new SubtopicNodePage(this.page, this.testSetUpData, this.testData);
-                    await subtopicNodePage.verifyUnpublishedTopicWarning();
-                }
             }
 
             if (options.consultation)
