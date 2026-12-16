@@ -4,7 +4,7 @@ import { test } from '@fixtures/MyFixtures';
 import { ModerationSideBar } from '@poms/base-pages/ModerationSideBar';
 import { GalleryNodePage } from '@poms/content-pages/Gallery/GalleryNodePage';
 
-test.describe('Gallery Author Tests', { tag: ['@gallery', '@regression', '@author'] }, () =>
+test.describe('Gallery Author Tests', { tag: ['@content', '@gallery', '@regression', '@author'] }, () =>
 {
   // Pass the fixture for Gallery Authors into the beforeEach hook
   test.beforeEach(async ({ loginHelper, testSetUpData, testData }, testInfo) =>
@@ -383,7 +383,7 @@ test.describe('Gallery Author Tests', { tag: ['@gallery', '@regression', '@autho
 
 });
 
-test.describe('Gallery Supervisor Tests', { tag: ['@gallery', '@regression', '@supervisor'] }, () =>
+test.describe('Gallery Supervisor Tests', { tag: ['@content', '@gallery', '@regression', '@supervisor'] }, () =>
 {
   // Pass the fixture for Gallery Authors into the beforeEach hook
   test.beforeEach(async ({ loginHelper, testSetUpData, testData }, testInfo) =>

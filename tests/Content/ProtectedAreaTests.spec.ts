@@ -2,7 +2,7 @@ import { TestSteps } from '@poms/base-pages/TestSteps';
 import { test } from '@fixtures/MyFixtures';
 import { ModerationSideBar } from '@poms/base-pages/ModerationSideBar';
 
-test.describe('Protected Area Author Tests', { tag: ['@protected_area', '@regression', '@author'] }, () =>
+test.describe('Protected Area Author Tests', { tag: ['@content', '@protected_area', '@regression', '@author'] }, () =>
 {
   // Pass the fixture for Protected Area Authors into the beforeEach hook
   test.beforeEach(async ({ loginHelper, testSetUpData, testData }, testInfo) =>
@@ -311,7 +311,7 @@ test.describe('Protected Area Author Tests', { tag: ['@protected_area', '@regres
   });
 });
 
-test.describe('Protected Area Supervisor Tests', { tag: ['@protected_area', '@regression', '@supervisor'] }, () =>
+test.describe('Protected Area Supervisor Tests', { tag: ['@content', '@protected_area', '@regression', '@supervisor'] }, () =>
 {
   // Pass the fixture for Protected Area Supervisors into the beforeEach hook
   test.beforeEach(async ({ loginHelper, testSetUpData, testData }, testInfo) =>
