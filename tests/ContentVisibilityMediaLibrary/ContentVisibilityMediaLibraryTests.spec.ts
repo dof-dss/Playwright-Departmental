@@ -64,7 +64,7 @@ const roleConfigs = [
 
 for (const role of roleConfigs)
 {
-  test.describe(role.describeName, { tag: ['@regression', '@content_visibility_media_library', ...('tag' in role ? [role.tag] : [])] }, () =>
+  test.describe(role.describeName, { tag: ['@regression', '@content_visibility_media_library_per_user', ...('tag' in role ? [role.tag] : [])] }, () =>
   {
     for (const [index, urlTarget] of urlTargets.entries())
     {
