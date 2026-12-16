@@ -2,7 +2,7 @@ import { TestSteps } from '@poms/base-pages/TestSteps';
 import { test } from '@fixtures/MyFixtures';
 import { ModerationSideBar } from '@poms/base-pages/ModerationSideBar';
 
-test.describe('Event Author Tests', { tag: ['@event', '@regression', '@author'] }, () =>
+test.describe('Event Author Tests', { tag: ['@content', '@event', '@regression', '@author'] }, () =>
 {
   // Pass the fixture for Event Authors into the beforeEach hook
   test.beforeEach(async ({ loginHelper, testSetUpData, testData }, testInfo) =>
@@ -311,7 +311,7 @@ test.describe('Event Author Tests', { tag: ['@event', '@regression', '@author'] 
 
 });
 
-test.describe('Event Supervisor Tests', { tag: ['@event', '@regression', '@supervisor'] }, () =>
+test.describe('Event Supervisor Tests', { tag: ['@content', '@event', '@regression', '@supervisor'] }, () =>
 {
   // Pass the fixture for Event Authors into the beforeEach hook
   test.beforeEach(async ({ loginHelper, testSetUpData, testData }, testInfo) =>

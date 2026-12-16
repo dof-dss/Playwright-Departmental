@@ -2,7 +2,7 @@ import { TestSteps } from '@poms/base-pages/TestSteps';
 import { test } from '@fixtures/MyFixtures';
 import { ModerationSideBar } from '@poms/base-pages/ModerationSideBar';
 
-test.describe('Profile Author Tests', { tag: ['@profile', '@regression', '@author'] }, () =>
+test.describe('Profile Author Tests', { tag: ['@content', '@profile', '@regression', '@author'] }, () =>
 {
   test.beforeEach(async ({ loginHelper, testSetUpData, testData }, testInfo) =>
   {
@@ -273,7 +273,7 @@ test.describe('Profile Author Tests', { tag: ['@profile', '@regression', '@autho
     });
 });
 
-test.describe('Profile Supervisor Tests', { tag: ['@profile', '@regression', '@supervisor'] }, () =>
+test.describe('Profile Supervisor Tests', { tag: ['@content', '@profile', '@regression', '@supervisor'] }, () =>
 {
   test.beforeEach(async ({ loginHelper, testSetUpData, testData }, testInfo) =>
   {

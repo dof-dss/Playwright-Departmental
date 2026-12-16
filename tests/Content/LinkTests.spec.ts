@@ -1,7 +1,7 @@
 import { TestSteps } from '@poms/base-pages/TestSteps';
 import { test } from '@fixtures/MyFixtures';
 
-test.describe('Link Supervisor Tests', { tag: ['@link', '@regression', '@homepage_supervisor'] }, () =>
+test.describe('Link Supervisor Tests', { tag: ['@content', '@link', '@regression', '@homepage_supervisor'] }, () =>
 {
   // Pass the fixture for Link Supervisors into the beforeEach hook
   test.beforeEach(async ({ loginHelper, testSetUpData, testData }, testInfo) =>

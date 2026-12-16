@@ -3,7 +3,7 @@ import { test } from '@fixtures/MyFixtures';
 import { ModerationSideBar } from '@poms/base-pages/ModerationSideBar';
 import { BasePage } from '@poms/base-pages/BasePage';
 
-test.describe('Secure Publication Stats Author Tests', { tag: ['@secure_publication', '@regression', '@stats_author'] }, () =>
+test.describe('Secure Publication Stats Author Tests', { tag: ['@content', '@secure_publication', '@regression', '@stats_author'] }, () =>
 {
   // Pass the fixture for Secure Publication stats Authors into the beforeEach hook
   test.beforeEach(async ({ loginHelper, testSetUpData, testData }, testInfo) =>
@@ -455,7 +455,7 @@ test.describe('Secure Publication Stats Author Tests', { tag: ['@secure_publicat
 
 });
 
-test.describe('Secure Publication Stats Supervisor Tests', { tag: ['@secure_publication', '@regression', '@stats_supervisor'] }, () =>
+test.describe('Secure Publication Stats Supervisor Tests', { tag: ['@content', '@secure_publication', '@regression', '@stats_supervisor'] }, () =>
 {
   // Pass the fixture for secure Publication Stats Supervisors into the beforeEach hook
   test.beforeEach(async ({ loginHelper, testSetUpData, testData }, testInfo) =>

@@ -2,7 +2,7 @@ import { TestSteps } from '@poms/base-pages/TestSteps';
 import { test } from '@fixtures/MyFixtures';
 import { ModerationSideBar } from '@poms/base-pages/ModerationSideBar';
 
-test.describe('Publication Author Tests', { tag: ['@publication', '@regression', '@author'] }, () =>
+test.describe('Publication Author Tests', { tag: ['@content', '@publication', '@regression', '@author'] }, () =>
 {
   // Pass the fixture for Publication Authors into the beforeEach hook
   test.beforeEach(async ({ loginHelper, testSetUpData, testData }, testInfo) =>
@@ -338,7 +338,7 @@ test.describe('Publication Author Tests', { tag: ['@publication', '@regression',
 
 });
 
-test.describe('Publication Supervisor Tests', { tag: ['@publication', '@regression', '@supervisor'] }, () =>
+test.describe('Publication Supervisor Tests', { tag: ['@content', '@publication', '@regression', '@supervisor'] }, () =>
 {
   // Pass the fixture for Publication Authors into the beforeEach hook
   test.beforeEach(async ({ loginHelper, testSetUpData, testData }, testInfo) =>
@@ -742,7 +742,7 @@ test.describe('Publication Supervisor Tests', { tag: ['@publication', '@regressi
 
 });
 
-test.describe('Publication Stats Author Tests', { tag: ['@publication', '@regression', '@stats_author'] }, () =>
+test.describe('Publication Stats Author Tests', { tag: ['@content', '@publication', '@regression', '@stats_author'] }, () =>
 {
   // Pass the fixture for Publication Authors into the beforeEach hook
   test.beforeEach(async ({ loginHelper, testSetUpData, testData }, testInfo) =>
@@ -1078,7 +1078,7 @@ test.describe('Publication Stats Author Tests', { tag: ['@publication', '@regres
 
 });
 
-test.describe('Publication Stats Supervisor Tests', { tag: ['@publication', '@regression', '@stats_supervisor'] }, () =>
+test.describe('Publication Stats Supervisor Tests', { tag: ['@content', '@publication', '@regression', '@stats_supervisor'] }, () =>
 {
   // Pass the fixture for Publication Authors into the beforeEach hook
   test.beforeEach(async ({ loginHelper, testSetUpData, testData }, testInfo) =>
